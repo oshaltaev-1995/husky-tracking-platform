@@ -2,6 +2,7 @@
 
 .map-print-action { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); }
 .map-print-action p { margin: 0; color: var(--text-secondary); font-size: var(--font-label); }
+.map-jump { display: none; }
 
 .housing-tools { padding: var(--space-4); margin-bottom: var(--space-4); }
 .housing-heading { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: var(--space-3); }
@@ -205,11 +206,12 @@ ht-map-legend { display: block; min-height: 2.5rem; margin-bottom: var(--space-3
     .date-control { gap: var(--space-1); }
     .date-control input, .map-print-action .button { min-height: 2.75rem; }
     .map-print-action { gap: var(--space-2); margin-bottom: var(--space-2); }
+    .map-jump { display: inline-flex; }
 
     .map-toolbar { gap: var(--space-2); margin-bottom: var(--space-2); padding: var(--space-2); }
     .view-control { align-self: stretch; }
     .view-control button { flex: 1; min-height: 2.75rem; }
-    .layer-control { gap: var(--space-1); }
+    .layer-control { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-1); }
     .layer-control > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .layer-control button { min-height: 2.75rem; padding-inline: var(--space-1); }
     .layer-control button:first-child { grid-column: auto; }

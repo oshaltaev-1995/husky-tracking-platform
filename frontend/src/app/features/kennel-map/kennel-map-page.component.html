@@ -19,6 +19,10 @@
 </header>
 
 <div class="map-print-action">
+  @if (activeView === 'ground') {
+    <button type="button" class="button primary map-jump" aria-controls="ground-map-viewport"
+      [disabled]="snapshotLoading() || !committed()" (click)="goToMap()">Go to map</button>
+  }
   <button type="button" class="button secondary" [disabled]="!!printUnavailableReason()"
     [attr.aria-describedby]="printUnavailableReason() ? 'kennel-print-unavailable' : null" (click)="openPrint()">Print map</button>
   @if (printUnavailableReason(); as reason) { <p id="kennel-print-unavailable">{{ reason }}</p> }

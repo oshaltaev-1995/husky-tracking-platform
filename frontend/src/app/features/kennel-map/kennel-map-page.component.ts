@@ -92,7 +92,7 @@ export class KennelMapPageComponent {
   private readonly ground = viewChild(GroundMapComponent);
   private readonly requestedDate = new BehaviorSubject(DEFAULT_DATE);
   private readonly printService = inject(KennelMapPrintService);
-  private readonly snapshotLoading = signal(true);
+  protected readonly snapshotLoading = signal(true);
   private readonly session = inject(DemoSessionService);
   private readonly navigation = inject(HousingNavigationGuardState);
   private contextEpoch = 0;
@@ -259,6 +259,10 @@ export class KennelMapPageComponent {
     void this.router.navigate([], { relativeTo: this.route, queryParams: { date }, queryParamsHandling: 'merge' }).then(() => {
       input.value = this.selectedDate;
     });
+  }
+
+  protected goToMap(): void {
+    this.ground()?.focusViewport();
   }
 
   protected openPrint(): void {

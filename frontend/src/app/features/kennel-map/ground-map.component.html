@@ -10,7 +10,7 @@
   </div>
 </div>
 
-<div #viewport class="ground-viewport" tabindex="0" role="region" aria-label="Ground map viewport"
+<div #viewport id="ground-map-viewport" class="ground-viewport" tabindex="0" role="region" aria-label="Ground map viewport"
   aria-describedby="ground-map-help" [class.panning]="panning()"
   (pointerdown)="onPointerDown($event)" (pointermove)="onPointerMove($event)"
   (pointerup)="onPointerEnd($event)" (pointercancel)="onPointerEnd($event)"

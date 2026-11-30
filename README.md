@@ -12,9 +12,18 @@ The core workflow connects:
 ## Published release
 
 The current public release is
-[`public-v1.3.1`](https://github.com/oshaltaev-1995/husky-tracking-platform/tree/public-v1.3.1),
-published on 26 November 2026 from application commit
-[`6b6c659`](https://github.com/oshaltaev-1995/husky-tracking-platform/commit/6b6c659b748197e50357990fa1124b2272f1791a).
+[`public-v1.3.2`](https://github.com/oshaltaev-1995/husky-tracking-platform/tree/public-v1.3.2),
+published on 30 November 2026. This patch removes the homepage canonical from the
+shared HTML shell; the existing route-aware SEO service creates each public page's
+canonical after application startup. It also adds a mobile **Go to map** action in
+Ground, moving focus directly to the map without hiding its controls.
+
+The SPA still relies on JavaScript for route-specific canonical metadata; this
+patch does not introduce server rendering or promise search-engine indexing.
+HTTP → HTTPS, the five-page public sitemap and the exclusion of `/demo` from
+robots crawling remain unchanged. See [production deployment](docs/PRODUCTION_DEPLOYMENT.md)
+for the existing hosting and release boundaries. Exact commit/image bindings and
+verification are recorded in the release evidence.
 
 The published demo includes the spatial kennel map, reviewed housing moves, printable
 maps and dog summaries, full portrait viewing, the Training Day example, and a

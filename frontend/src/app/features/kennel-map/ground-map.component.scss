@@ -234,6 +234,8 @@
 }
 
 @include mixins.phone {
+  // Clear the sticky demo header when the mobile Go to map action is used.
+  :host { scroll-margin-block-start: calc(4rem + var(--space-4)); }
   .ground-controls { gap: var(--space-1); margin-block-end: var(--space-2); }
   .ground-controls p { font-size: var(--font-caption); line-height: 1.4; }
   .zoom-controls { gap: var(--space-1); }

@@ -138,6 +138,29 @@ describe('Ground map viewport', () => {
     expect(zoom()).toBeCloseTo(400 / 600);
   });
 
+  it('focuses and reveals the viewport without resetting its pan or zoom', () => {
+    const host = fixture.nativeElement as HTMLElement;
+    const scroll = vi.fn();
+    host.scrollIntoView = scroll;
+    const focus = vi.spyOn(viewport, 'focus');
+    fit();
+    button('Zoom in').click();
+    const currentZoom = zoom();
+    viewport.scrollLeft = 123;
+    viewport.scrollTop = 84;
+
+    fixture.componentInstance.focusViewport();
+
+    expect(scroll).toHaveBeenCalledWith({ block: 'start', inline: 'nearest', behavior: 'instant' });
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(document.activeElement).toBe(viewport);
+    expect(viewport.scrollLeft).toBe(123);
+    expect(viewport.scrollTop).toBe(84);
+    expect(zoom()).toBe(currentZoom);
+    viewport.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(viewport.scrollLeft).toBe(171);
+  });
+
   it('pans with keyboard and pointer without intercepting links or touch', () => {
     viewport.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
     expect(viewport.scrollLeft).toBe(48);

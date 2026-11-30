@@ -50,6 +50,7 @@ export class GroundMapComponent {
   readonly dogDropped = output<{ dogId: string; destinationCode: string }>();
 
   private readonly viewport = viewChild.required<ElementRef<HTMLDivElement>>('viewport');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly board = viewChild.required<ElementRef<HTMLDivElement>>('board');
   private readonly destroyRef = inject(DestroyRef);
   private followingFit = true;
@@ -139,6 +140,12 @@ export class GroundMapComponent {
     // Zoom affects layout and scroll bounds; apply it before re-anchoring the viewport.
     this.board().nativeElement.style.zoom = String(scale);
     this.scale.set(scale);
+  }
+
+  focusViewport(): void {
+    // Keep the nearby Fit/zoom controls visible and give keyboard panning a real target.
+    this.host.nativeElement.scrollIntoView?.({ block: 'start', inline: 'nearest', behavior: 'instant' });
+    this.viewport().nativeElement.focus({ preventScroll: true });
   }
 
   revealDog(id: string, focus = true): void {

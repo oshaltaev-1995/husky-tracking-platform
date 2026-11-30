@@ -481,6 +481,39 @@ describe('KennelMapPageComponent', () => {
     http.expectNone((request) => request.url.includes('/kennel-map'));
   });
 
+  it('provides a Ground shortcut after loading without changing the view, layer, date or saved state', async () => {
+    const url = '/demo/kennel?view=ground&date=2026-01-14&layer=class';
+    const { fixture, root, router, http } = await setup(url);
+    const shortcut = root.querySelector<HTMLButtonElement>('.map-jump')!;
+    expect(shortcut.textContent.trim()).toBe('Go to map');
+    expect(shortcut.disabled).toBe(true);
+    expect(shortcut.getAttribute('aria-controls')).toBe('ground-map-viewport');
+
+    http.expectOne('/api/v1/kennel-map?date=2026-01-14').flush({
+      ...snapshot, selected_date: '2026-01-14',
+    });
+    await render(fixture);
+    const ground = root.querySelector<HTMLElement>('ht-ground-map')!;
+    const viewport = root.querySelector<HTMLElement>('#ground-map-viewport')!;
+    const scroll = vi.fn();
+    ground.scrollIntoView = scroll;
+    const focus = vi.spyOn(viewport, 'focus');
+    expect(shortcut.disabled).toBe(false);
+    shortcut.focus();
+    shortcut.click();
+
+    expect(scroll).toHaveBeenCalledWith({ block: 'start', inline: 'nearest', behavior: 'instant' });
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(document.activeElement).toBe(viewport);
+    expect(router.url).toBe(url);
+    expect(root.querySelector('.ground-board')?.getAttribute('data-layer')).toBe('class');
+    http.expectNone(() => true);
+
+    button(root, 'Map view', 'Overview').click();
+    await render(fixture);
+    expect(root.querySelector('.map-jump')).toBeNull();
+  });
+
   it('restores the active projection and layer on Back and Forward', async () => {
     const { fixture, root, router, http } = await setup(
       '/demo/kennel?view=overview&date=2026-01-14&layer=class',
